@@ -134,6 +134,17 @@
   // config/, so they can be edited without touching this script.
   // Fetched once, in parallel with the section data, right away.
   // ============================================================
+  function ayuSystemText(){
+    try{
+      var ua = navigator.userAgent || '', os = '', m, b = '';
+      if((m = /Android ([\d.]+)/.exec(ua))) os = 'Android ' + m[1].split('.')[0];
+      else if((m = /(?:iPhone|iPad).*? OS ([\d_]+)/.exec(ua))) os = 'iOS ' + m[1].split('_')[0];
+      else if(/Windows/.test(ua)) os = 'Windows'; else if(/Mac OS X/.test(ua)) os = 'macOS'; else if(/CrOS/.test(ua)) os = 'ChromeOS'; else if(/Linux/.test(ua)) os = 'Linux';
+      var pick = function(re, name){ var x = re.exec(ua); if(x){ b = name + ' ' + x[1].split('.')[0]; return true; } return false; };
+      pick(/Edg(?:e|A|iOS)?\/([\d.]+)/, 'Edge') || pick(/OPR\/([\d.]+)/, 'Opera') || pick(/SamsungBrowser\/([\d.]+)/, 'Samsung Internet') || pick(/(?:Firefox|FxiOS)\/([\d.]+)/, 'Firefox') || pick(/(?:Chrome|CriOS)\/([\d.]+)/, 'Chrome') || pick(/Version\/([\d.]+).*Safari/, 'Safari');
+      return (b || 'Browser') + (os ? ' \u00b7 ' + os : '');
+    }catch(e){ return ''; }
+  }
   var CONFIG = { appsScriptEndpoint: "", otherSitesIntro: "", otherSites: [], disclaimer: null, privacyPolicy: null, cookies: null, feedback: null };
   function loadConfig() {
     return Promise.all([
@@ -777,6 +788,7 @@
       var entry = {
         Date: formatContribTimestamp(new Date()),
         Website: form.querySelector('[name="Website"]').value,
+        System: ayuSystemText(),
         Name: name,
         Message: section + ":" + contribution,
         Status: form.querySelector('[name="Status"]').value
@@ -927,6 +939,7 @@
         '<input type="hidden" name="Website" value="IntiGuttu.com">' +
         '<input type="hidden" name="Status" value="Open">' +
         '<input type="text" id="fbName" name="Name" placeholder="Your name" required maxlength="80">' +
+        '<input type="text" id="fbSystem" name="System" readonly tabindex="-1" aria-label="System" style="background:#f0f0f0;color:#666;cursor:default" value="' + ayuSystemText().replace(/"/g, "") + '">' +
         '<textarea id="fbMessage" name="Message" placeholder="Your feedback..." required maxlength="2000" rows="3"></textarea>' +
         '<div class="panel-actions">' +
         '<button type="submit" class="panel-btn primary">Submit Feedback</button>' +
@@ -945,6 +958,7 @@
         var entry = {
           Date: formatContribTimestamp(new Date()),
           Website: "IntiGuttu.com",
+          System: ayuSystemText(),
           Name: name,
           Message: message,
           Status: "Open"
