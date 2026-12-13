@@ -939,7 +939,6 @@
         '<input type="hidden" name="Website" value="IntiGuttu.com">' +
         '<input type="hidden" name="Status" value="Open">' +
         '<input type="text" id="fbName" name="Name" placeholder="Your name" required maxlength="80">' +
-        '<input type="text" id="fbSystem" name="System" readonly tabindex="-1" aria-label="System" style="background:#f0f0f0;color:#666;cursor:default" value="' + ayuSystemText().replace(/"/g, "") + '">' +
         '<textarea id="fbMessage" name="Message" placeholder="Your feedback..." required maxlength="2000" rows="3"></textarea>' +
         '<div class="panel-actions">' +
         '<button type="submit" class="panel-btn primary">Submit Feedback</button>' +
