@@ -938,8 +938,8 @@
         '<form id="feedbackForm" class="contribute-form">' +
         '<input type="hidden" name="Website" value="IntiGuttu.com">' +
         '<input type="hidden" name="Status" value="Open">' +
-        '<input type="text" id="fbName" name="Name" placeholder="Your name" required maxlength="80">' +
-        '<textarea id="fbMessage" name="Message" placeholder="Your feedback..." required maxlength="2000" rows="3"></textarea>' +
+        '<input type="text" id="fbName" name="Name" placeholder="Your name" required maxlength="30">' +
+        '<textarea id="fbMessage" name="Message" placeholder="Your feedback..." required maxlength="300" rows="3"></textarea>' +
         '<div class="panel-actions">' +
         '<button type="submit" class="panel-btn primary">Submit Feedback</button>' +
         '<span id="fbStatus" class="panel-status"></span>' +
