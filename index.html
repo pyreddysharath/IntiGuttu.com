@@ -125,7 +125,7 @@
           <option value="Recipes">Recipes</option>
           <option value="Traditions">Traditions</option>
         </select>
-        <textarea id="contribText" name="Contribution" placeholder="Describe your tip, remedy, fix, or recipe..." required maxlength="2000" rows="4"></textarea>
+        <textarea id="contribText" name="Contribution" placeholder="Describe your tip, remedy, fix, or recipe..." required maxlength="300" rows="4"></textarea>
         <div class="contribute-actions">
           <button type="submit" class="contribute-btn">Submit Contribution</button>
           <span id="contribStatus" class="contribute-status"></span>
@@ -169,13 +169,13 @@
 <script id="fb-limits-20261221">
 /* Feedback: name up to 30 characters, message up to 300, with a live counter under the message */
 (function(){
-  var PAIRS=[['fbName','fbMessage']], NM=30, MG=300;
-  function fit(n,m){ try{ n.maxLength=NM; m.maxLength=MG; if(n.value.length>NM) n.value=n.value.slice(0,NM); if(m.value.length>MG) m.value=m.value.slice(0,MG); }catch(e){} }
+  var PAIRS=[['fbName','fbMessage'],['contribName','contribText',80]], NM=30, MG=300;
+  function fit(n,m,nm){ nm=nm||NM; try{ n.maxLength=nm; m.maxLength=MG; if(n.value.length>nm) n.value=n.value.slice(0,nm); if(m.value.length>MG) m.value=m.value.slice(0,MG); }catch(e){} }
   function paint(m){ var c=m.__fbc, t=m.value.length+'/'+MG; if(c && c.textContent!==t) c.textContent=t; }
   function scan(){
     PAIRS.forEach(function(p){
       var n=document.getElementById(p[0]), m=document.getElementById(p[1]); if(!n||!m) return;
-      fit(n,m);
+      fit(n,m,p[2]);
       if(!m.__fbc){
         var c=document.createElement('div'); c.className='fb-count'; c.setAttribute('aria-live','off');
         c.style.cssText='text-align:right;font-size:12px;line-height:1.2;opacity:.7;margin:2px 4px 0;font-weight:600';
