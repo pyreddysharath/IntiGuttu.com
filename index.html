@@ -117,7 +117,7 @@
       <form id="contributeForm" class="contribute-form">
         <input type="hidden" name="Website" value="IntiGuttu.com">
         <input type="hidden" name="Status" value="Open">
-        <input type="text" id="contribName" name="Name" placeholder="Your name" required maxlength="80">
+        <input type="text" id="contribName" name="Name" placeholder="Your name" required maxlength="30">
         <select id="contribSection" name="Section" required>
           <option value="" disabled selected>Select a section</option>
           <option value="Tips & Remedies">Tips & Remedies</option>
@@ -169,7 +169,7 @@
 <script id="fb-limits-20261221">
 /* Feedback: name up to 30 characters, message up to 300, with a live counter under the message */
 (function(){
-  var PAIRS=[['fbName','fbMessage'],['contribName','contribText',80]], NM=30, MG=300;
+  var PAIRS=[['fbName','fbMessage'],['contribName','contribText']], NM=30, MG=300;
   function fit(n,m,nm){ nm=nm||NM; try{ n.maxLength=nm; m.maxLength=MG; if(n.value.length>nm) n.value=n.value.slice(0,nm); if(m.value.length>MG) m.value=m.value.slice(0,MG); }catch(e){} }
   function paint(m){ var c=m.__fbc, t=m.value.length+'/'+MG; if(c && c.textContent!==t) c.textContent=t; }
   function scan(){
