@@ -759,6 +759,45 @@
   // this script. CONFIG is populated once configReady resolves.
   function contributeEndpoint() { return CONFIG.appsScriptEndpoint || ""; }
 
+  var SEND_ERROR_TEXT = "Sorry, this could not be sent. Your text is still here - please try again.";
+
+  // Resolves only when the Apps Script confirms the row was saved by
+  // answering {"status":"ok"}. A network error, an HTTP error, any other
+  // answer, or a missing endpoint all reject, so the forms never say
+  // "Thanks" for a message that was not recorded.
+  function sendToSheet(entry) {
+    return configReady.then(function () {
+      var endpoint = contributeEndpoint();
+      if (!endpoint) throw new Error("No Apps Script endpoint configured");
+      return fetch(endpoint, { method: "POST", body: new URLSearchParams(entry) });
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (body) {
+      if (!body || body.status !== "ok") {
+        throw new Error("Sheet update failed: " + JSON.stringify(body));
+      }
+    });
+  }
+
+  // Shows progress, blocks a double submit, and on failure keeps the form
+  // and what was typed so the person can retry.
+  function submitForm(form, statusEl, entry, onSent) {
+    var button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    statusEl.classList.remove("error");
+    statusEl.textContent = "Sending...";
+    sendToSheet(entry).then(function () {
+      button.disabled = false;
+      onSent();
+    }, function (err) {
+      console.error("Form submission failed:", err);
+      button.disabled = false;
+      statusEl.classList.add("error");
+      statusEl.textContent = SEND_ERROR_TEXT;
+    });
+  }
+
   function formatContribTimestamp(date) {
     var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     var dd = String(date.getDate()).padStart(2, "0");
@@ -794,30 +833,7 @@
         Status: form.querySelector('[name="Status"]').value
       };
 
-      statusEl.textContent = "Sending...";
-      statusEl.className = "contribute-status";
-
-      configReady.then(function () {
-        var endpoint = contributeEndpoint();
-        if (endpoint) {
-          fetch(endpoint, {
-            method: "POST",
-            body: new URLSearchParams(entry)
-          }).then(function (res) {
-            return res.json().catch(function () { return null; });
-          }).then(function (body) {
-            if (body && body.status !== "ok") {
-              console.error("Contribution sheet update failed:", body);
-            }
-          }).catch(function (err) {
-            console.error("Contribution request failed to reach the endpoint:", err);
-          }).finally(function () {
-            showContributeConfirmation(form);
-          });
-        } else {
-          showContributeConfirmation(form);
-        }
-      });
+      submitForm(form, statusEl, entry, function () { showContributeConfirmation(form); });
     });
   }
 
@@ -942,7 +958,7 @@
         '<textarea id="fbMessage" name="Message" placeholder="Your feedback..." required maxlength="300" rows="3"></textarea>' +
         '<div class="panel-actions">' +
         '<button type="submit" class="panel-btn primary">Submit Feedback</button>' +
-        '<span id="fbStatus" class="panel-status"></span>' +
+        '<span id="fbStatus" class="panel-status" role="status"></span>' +
         "</div></form></div>";
 
       var feedbackFormEl = document.getElementById("feedbackForm");
@@ -963,24 +979,7 @@
           Status: "Open"
         };
 
-        statusEl.textContent = "Sending...";
-        var endpoint = contributeEndpoint();
-        if (endpoint) {
-          fetch(endpoint, {
-            method: "POST",
-            body: new URLSearchParams(entry)
-          }).then(function (res) {
-            return res.json().catch(function () { return null; });
-          }).then(function (body) {
-            if (body && body.status !== "ok") console.error("Feedback sheet update failed:", body);
-          }).catch(function (err) {
-            console.error("Feedback request failed to reach the endpoint:", err);
-          }).finally(function () {
-            showFeedbackConfirmation();
-          });
-        } else {
-          showFeedbackConfirmation();
-        }
+        submitForm(feedbackFormEl, statusEl, entry, showFeedbackConfirmation);
       });
     });
   }
