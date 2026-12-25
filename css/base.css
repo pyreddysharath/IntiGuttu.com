@@ -1116,6 +1116,12 @@
   font-weight: 700;
 }
 
+:root .contribute-status.error,
+:root .footer-panel .panel-status.error {
+  color: #b3261e;
+  font-weight: 700;
+}
+
 :root .contribute-confirm {
   font-size: 13.5px;
   color: var(--green-dark);
