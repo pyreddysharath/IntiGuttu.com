@@ -861,7 +861,7 @@
   // at a time. Feedback is sent to a Google Apps Script Web App the
   // same way as the Contribute form above (form-encoded fetch, no
   // custom headers). Cookies uses localStorage only, to remember the
-  // visitor's choice - this app has no ads or trackers, so nothing
+  // visitor's choice - this site only stores the visitor's notice choice, so nothing
   // else is gated on it.
   // ============================================================
   var footerYearEl = document.getElementById("footerYear");
@@ -1074,7 +1074,7 @@
 
 
   // ABOUT: per-tab "about this site" details panel (first footer icon).
-  var ABOUT_SITE = "Inti Guttu (ఇంటి గుట్టు, \"Home Secrets\") is a free, ad-free household reference written for Indian homes. Every entry is a short, practical how-to that you can read in under a minute: what the problem is, what to do, in what order, and what to watch out for. Entries are written and reviewed by the site owner from everyday household experience and standard, widely published practice; they are general guidance, not professional advice.";
+  var ABOUT_SITE = "Inti Guttu (ఇంటి గుట్టు, \"Home Secrets\") is a free household reference written for Indian homes. Every entry is a short, practical how-to that you can read in under a minute: what the problem is, what to do, in what order, and what to watch out for. Entries are written and reviewed by the site owner from everyday household experience and standard, widely published practice; they are general guidance, not professional advice.";
   var ABOUT_TABS = {
     tips: {
       title: "Tips & Remedies",

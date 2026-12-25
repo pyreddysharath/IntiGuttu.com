@@ -1,7 +1,7 @@
 {
   "title": "Cookies",
   "paragraphs": [
-    "This app doesn't use tracking or advertising cookies. It only remembers your cookie-notice choice in your browser's local storage - nothing is sent anywhere."
+    "This site uses your browser's local storage to remember your cookie-notice choice. Third-party advertising partners such as Google AdSense may use cookies to serve ads based on your earlier visits to this and other sites. You can opt out of personalised ads at google.com/settings/ads."
   ],
-  "noticeText": "This app remembers your preferences only in your browser's local storage - no tracking, no ads."
+  "noticeText": "This site uses cookies and local storage for preferences and for ads served by Google. See the Privacy Policy for details."
 }
